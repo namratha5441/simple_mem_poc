@@ -1,0 +1,32 @@
+=== RAW OUTPUT ===
+```json
+{
+  "scene_type": "supermarket",
+  "objects": [
+    {
+      "id": "1",
+      "type": "shelf",
+      "position": [0, 0]
+    },
+    {
+      "id": "2",
+      "type": "floor",
+      "position": [0, 0]
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "spill",
+      "severity": "high",
+      "confidence": 0.95,
+      "description": "There is a significant spill on the floor in front of the shelves."
+    }
+  ]
+}
+```
+
+=== OBSERVATION ===
+{'scene_type': 'supermarket', 'objects': [{'id': '1', 'type': 'shelf', 'position': [0, 0]}, {'id': '2', 'type': 'floor', 'position': [0, 0]}], 'issues': [{'issue_type': 'spill', 'severity': 'high', 'confidence': 0.95, 'description': 'There is a significant spill on the floor in front of the shelves.'}]}
+
+=== TASKS ===
+[{'task': 'Clean spill immediately', 'priority': 'critical'}]

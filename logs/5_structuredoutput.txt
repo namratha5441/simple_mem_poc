@@ -1,0 +1,226 @@
+(venv) nc25876-parvathaneninamratha@Ninja-ITs-MacBook-Air sm_mem_poc % python -m app.main
+Fetching 2 files: 100%|████████████████████████████████████████████████████████████████| 2/2 [00:00<00:00, 3419.73it/s]
+Download complete: : 0.00B [00:00, ?B/s]                                                         | 0/2 [00:00<?, ?it/s]
+Loading weights: 100%|███████████████████████████████████████████████████████████████| 824/824 [00:08<00:00, 96.74it/s]
+/Users/nc25876-parvathaneninamratha/Desktop/sm_mem_poc/venv/lib/python3.12/site-packages/open_clip/factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+
+============================================================
+PROCESSING: data/spill1.jpg
+============================================================
+
+=== MEMORY RETRIEVAL ===
+No memories yet.
+
+=== MEMORY CONTEXT ===
+
+
+=== RAW OUTPUT ===
+```json
+{
+  "scene_type": "supermarket",
+  "objects": [
+    {
+      "id": "1",
+      "type": "spill",
+      "location": "floor",
+      "description": "liquid on the floor"
+    },
+    {
+      "id": "2",
+      "type": "damaged_rack",
+      "location": "shelf",
+      "description": "broken shelves"
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "spill",
+      "severity": "high",
+      "confidence": 0.9,
+      "description": "There is a significant spill of liquid on the floor, which could be hazardous to customers and staff."
+    },
+    {
+      "issue_type": "damaged_rack",
+      "severity": "medium",
+      "confidence": 0.8,
+      "description": "The shelves in the aisle are visibly damaged, which could lead to product damage or accidents."
+    }
+  ]
+}
+```
+
+=== OBSERVATION ===
+{'scene_type': 'supermarket', 'objects': [{'id': '1', 'type': 'spill', 'location': 'floor', 'description': 'liquid on the floor'}, {'id': '2', 'type': 'damaged_rack', 'location': 'shelf', 'description': 'broken shelves'}], 'issues': [{'issue_type': 'spill', 'severity': 'high', 'confidence': 0.9, 'description': 'There is a significant spill of liquid on the floor, which could be hazardous to customers and staff.'}, {'issue_type': 'damaged_rack', 'severity': 'medium', 'confidence': 0.8, 'description': 'The shelves in the aisle are visibly damaged, which could lead to product damage or accidents.'}]}
+
+=== TASKS ===
+
+Task 1
+----------------------------------------
+Action      : Clean spill immediately
+Priority    : critical
+Type        : immediate_action
+Issue       : spill
+Reason      : There is a significant spill of liquid on the floor, which could be hazardous to customers and staff.
+
+Task 2
+----------------------------------------
+Action      : Inspect and secure damaged rack
+Priority    : critical
+Type        : immediate_action
+Issue       : damaged_rack
+Reason      : The shelves in the aisle are visibly damaged, which could lead to product damage or accidents.
+
+============================================================
+PROCESSING: data/clean_store.jpg
+============================================================
+
+=== MEMORY RETRIEVAL ===
+Retrieved memory 0 (similarity=0.6903)
+
+=== MEMORY CONTEXT ===
+Past issue: spill (severity=high)
+Past issue: damaged_rack (severity=medium)
+
+=== RAW OUTPUT ===
+```json
+{
+  "scene_type": "supermarket",
+  "objects": [
+    {
+      "id": "1",
+      "type": "boxes",
+      "location": "left side of the aisle"
+    },
+    {
+      "id": "2",
+      "type": "shelves",
+      "location": "right side of the aisle"
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "spill",
+      "severity": "high",
+      "confidence": 0.9,
+      "description": "There is a significant spill on the floor near the boxes, indicating a high risk of accidents."
+    },
+    {
+      "issue_type": "damaged_rack",
+      "severity": "medium",
+      "confidence": 0.8,
+      "description": "The shelves appear to be slightly damaged, which could affect the stability and safety of the products."
+    }
+  ]
+}
+```
+
+=== OBSERVATION ===
+{'scene_type': 'supermarket', 'objects': [{'id': '1', 'type': 'boxes', 'location': 'left side of the aisle'}, {'id': '2', 'type': 'shelves', 'location': 'right side of the aisle'}], 'issues': [{'issue_type': 'spill', 'severity': 'high', 'confidence': 0.9, 'description': 'There is a significant spill on the floor near the boxes, indicating a high risk of accidents.'}, {'issue_type': 'damaged_rack', 'severity': 'medium', 'confidence': 0.8, 'description': 'The shelves appear to be slightly damaged, which could affect the stability and safety of the products.'}]}
+
+=== TASKS ===
+
+Task 1
+----------------------------------------
+Action      : Clean spill immediately
+Priority    : critical
+Type        : immediate_action
+Issue       : spill
+Reason      : There is a significant spill on the floor near the boxes, indicating a high risk of accidents.
+
+Task 2
+----------------------------------------
+Action      : Inspect and secure damaged rack
+Priority    : critical
+Type        : immediate_action
+Issue       : damaged_rack
+Reason      : The shelves appear to be slightly damaged, which could affect the stability and safety of the products.
+
+============================================================
+PROCESSING: data/spill3.jpg
+============================================================
+
+=== MEMORY RETRIEVAL ===
+Retrieved memory 0 (similarity=0.7657)
+Retrieved memory 1 (similarity=0.6803)
+
+=== MEMORY CONTEXT ===
+Past issue: spill (severity=high)
+Past issue: damaged_rack (severity=medium)
+Past issue: spill (severity=high)
+Past issue: damaged_rack (severity=medium)
+
+=== RAW OUTPUT ===
+```json
+{
+  "scene_type": "store",
+  "objects": [
+    {
+      "id": "1",
+      "type": "spill",
+      "position": [2, 74, 195, 193],
+      "confidence": 0.8,
+      "description": "A spill of brown liquid on the floor near the window."
+    },
+    {
+      "id": "2",
+      "type": "damaged_rack",
+      "position": [0, 0, 196, 195],
+      "confidence": 0.7,
+      "description": "A damaged rack in front of the window."
+    }
+  ],
+  "issues": [
+    {
+      "issue_type": "spill",
+      "severity": "high",
+      "confidence": 0.8,
+      "description": "A spill of brown liquid on the floor near the window."
+    },
+    {
+      "issue_type": "damaged_rack",
+      "severity": "medium",
+      "confidence": 0.7,
+      "description": "A damaged rack in front of the window."
+    }
+  ]
+}
+```
+
+=== OBSERVATION ===
+{'scene_type': 'store', 'objects': [{'id': '1', 'type': 'spill', 'position': [2, 74, 195, 193], 'confidence': 0.8, 'description': 'A spill of brown liquid on the floor near the window.'}, {'id': '2', 'type': 'damaged_rack', 'position': [0, 0, 196, 195], 'confidence': 0.7, 'description': 'A damaged rack in front of the window.'}], 'issues': [{'issue_type': 'spill', 'severity': 'high', 'confidence': 0.8, 'description': 'A spill of brown liquid on the floor near the window.'}, {'issue_type': 'damaged_rack', 'severity': 'medium', 'confidence': 0.7, 'description': 'A damaged rack in front of the window.'}]}
+
+=== TASKS ===
+
+Task 1
+----------------------------------------
+Action      : Clean spill immediately
+Priority    : critical
+Type        : immediate_action
+Issue       : spill
+Reason      : A spill of brown liquid on the floor near the window.
+
+Task 2
+----------------------------------------
+Action      : Investigate root cause of recurring spill issue
+Priority    : high
+Type        : root_cause_investigation
+Issue       : spill
+Reason      : spill appeared in 2 related prior observations
+
+Task 3
+----------------------------------------
+Action      : Inspect and secure damaged rack
+Priority    : critical
+Type        : immediate_action
+Issue       : damaged_rack
+Reason      : A damaged rack in front of the window.
+
+Task 4
+----------------------------------------
+Action      : Escalate recurring rack damage for maintenance review
+Priority    : high
+Type        : root_cause_investigation
+Issue       : damaged_rack
+Reason      : damaged_rack appeared in 2 related prior observations
+(venv) nc25876-parvathaneninamratha@Ninja-ITs-MacBook-Air sm_mem_poc % 
